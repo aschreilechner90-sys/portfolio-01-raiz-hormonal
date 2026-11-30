@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep the single-page experience in the index route and pure catalog, validation, pricing and backup logic in a browser-safe domain module so business rules are independently testable.
+- Access localStorage only in effects or event handlers and validate the complete versioned envelope before restoring it, so SSR is safe and corrupted backups cannot partially replace data.
+- Freeze prices in the review draft and allocate definitive codes only on confirmation, with request-ID idempotency so revisiting a draft never consumes a code.
