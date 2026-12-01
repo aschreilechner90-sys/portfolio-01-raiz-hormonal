@@ -60,8 +60,9 @@ const recordSchema = z.object({
   values: formSchema, pricing: pricingSchema, status: z.literal("Pendiente de valoración"), createdAt: z.string().datetime(),
 }).strict().superRefine((record, ctx) => {
   const p = record.pricing;
+  const catalogPrice = PROGRAMS_CATALOG.find(program => program.id === record.values.program)?.price;
   const expectedDiscount = p.subtotal > 200 ? Math.round(p.subtotal * 10) / 100 : 0;
-  if (p.hormonal !== (record.values.hormonal ? 35 : 0) || p.extra !== (record.values.extra ? 45 : 0) || p.subtotal !== p.base + p.hormonal + p.extra || p.discount !== expectedDiscount || p.total !== Math.round((p.subtotal - p.discount) * 100) / 100) {
+  if (p.base !== catalogPrice || p.hormonal !== (record.values.hormonal ? 35 : 0) || p.extra !== (record.values.extra ? 45 : 0) || p.subtotal !== p.base + p.hormonal + p.extra || p.discount !== expectedDiscount || p.total !== Math.round((p.subtotal - p.discount) * 100) / 100) {
     ctx.addIssue({ code: "custom", path: ["pricing"], message: "Desglose económico inválido." });
   }
 });
